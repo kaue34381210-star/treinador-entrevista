@@ -1,0 +1,14 @@
+# Segredos — a chave da API NUNCA vai para o repositório
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Sessões salvas
+sessoes/
+*.log
