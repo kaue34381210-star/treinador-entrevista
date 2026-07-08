@@ -1,3 +1,9 @@
 google-genai>=1.0.0
 python-dotenv>=1.0.0
 pyttsx3>=2.90
+
+# Opcional — responder por VOZ no simulado (transcrição offline, 100% local).
+# Instale só se quiser falar as respostas em vez de digitar, e baixe um modelo
+# pt-BR do Vosk (https://alphacephei.com/vosk/models), apontando VOSK_MODEL_PATH.
+# vosk>=0.3.45
+# sounddevice>=0.4.6

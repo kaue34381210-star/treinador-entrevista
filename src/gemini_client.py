@@ -56,16 +56,34 @@ class GeminiCoach:
 
         self.model = model or os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
         self._client = genai.Client(api_key=api_key)
-        # Cria uma sessão de chat que guarda o histórico automaticamente.
-        self._chat = self._client.chats.create(
-            model=self.model,
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_INSTRUCTION,
-                temperature=0.7,
-            ),
+        self._config = types.GenerateContentConfig(
+            system_instruction=SYSTEM_INSTRUCTION,
+            temperature=0.7,
         )
+        self._chat = self._novo_chat()
+
+    def _novo_chat(self):
+        """Cria uma sessão de chat que guarda o histórico automaticamente."""
+        return self._client.chats.create(model=self.model, config=self._config)
 
     def send(self, texto: str) -> str:
-        """Envia uma mensagem e devolve a resposta em texto."""
+        """Envia uma mensagem no chat da entrevista (mantém o histórico)."""
         resposta = self._chat.send_message(texto)
+        return (resposta.text or "").strip()
+
+    def reset_chat(self) -> None:
+        """Reinicia a conversa do simulado, apagando o histórico anterior."""
+        self._chat = self._novo_chat()
+
+    def ask(self, texto: str) -> str:
+        """Pergunta avulsa, SEM histórico.
+
+        Usada para tarefas independentes (banco de perguntas, resposta-modelo,
+        flashcards) que não devem misturar contexto com a conversa do simulado.
+        """
+        resposta = self._client.models.generate_content(
+            model=self.model,
+            contents=texto,
+            config=self._config,
+        )
         return (resposta.text or "").strip()

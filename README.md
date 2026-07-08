@@ -65,10 +65,29 @@ python app.py
 
 No Windows, dê dois cliques em **`rodar_interface.cmd`**.
 
-O painel tem: campo para a descrição da vaga, botão para gerar as perguntas
-prováveis, um campo onde você digita/cola a pergunta, um botão que gera a
-resposta-modelo (STAR) para estudar e um espaço para você escrever a SUA versão
-com seus exemplos reais.
+O painel tem uma barra no topo para a **descrição da vaga** (compartilhada) e
+três abas:
+
+- **Estudo** — cole/escolha uma pergunta e gere uma resposta-modelo (STAR) com
+  pontos-chave; botão 🔊 para ouvir e um espaço para escrever a SUA versão.
+- **Simulado por voz** — a treinadora te faz perguntas **falando em voz alta**,
+  você responde (digitando ou por voz) e recebe **feedback STAR** na hora.
+- **Flashcards** — gera um banco de perguntas prováveis da vaga; revele a
+  resposta-modelo de cada uma e navegue entre elas para revisar.
+
+#### Responder por voz (opcional, offline)
+
+Por padrão você responde digitando. Para responder **falando** no simulado,
+instale as dependências opcionais e um modelo de voz pt-BR (tudo local, nada
+sai da máquina):
+
+```bash
+pip install vosk sounddevice
+# baixe um modelo pt-BR em https://alphacephei.com/vosk/models
+export VOSK_MODEL_PATH=/caminho/para/vosk-model-small-pt-0.3
+```
+
+Se não configurar, o botão de voz fica desativado e o resto funciona normal.
 
 ### Terminal
 
@@ -91,15 +110,16 @@ Comandos dentro do programa:
 
 ```
 treinador-entrevista/
-├── gui.py                # interface gráfica (Tkinter)
+├── app.py                # interface gráfica (Tkinter) — 3 abas
 ├── main.py               # versão de terminal (CLI)
 ├── src/
 │   ├── gemini_client.py  # conversa com o Gemini + system prompt de coach
-│   ├── tts.py            # voz local (pyttsx3)
+│   ├── tts.py            # voz de saída, local (pyttsx3)
+│   ├── stt.py            # voz de entrada, local e opcional (Vosk)
 │   └── coach.py          # gera perguntas e conduz a simulação
 ├── instalar.cmd          # instalação automática (Windows)
 ├── rodar.cmd             # abre a versão de terminal (Windows)
-├── painel.cmd            # abre a interface gráfica (Windows)
+├── rodar_interface.cmd   # abre a interface gráfica (Windows)
 ├── requirements.txt
 ├── .env.example
 └── .gitignore
