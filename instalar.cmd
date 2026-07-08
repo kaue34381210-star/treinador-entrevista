@@ -62,8 +62,8 @@ echo.
 echo ============================================================
 echo   Instalacao concluida!
 echo.
-echo   Para rodar o programa, use o arquivo:  rodar.cmd
-echo   (ou digite:  .venv\Scripts\python.exe main.py )
+echo   Recomendado (interface grafica):  rodar_interface.cmd
+echo   Versao de terminal (opcional):    rodar.cmd
 echo ============================================================
 echo.
 pause
